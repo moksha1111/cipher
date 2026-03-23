@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Fade-up ─────────────────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Scanning line (dark mode hero) ─────────────────── */
+@keyframes scan {
+  0%   { top: 0; }
+  100% { top: 100%; }
+}
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0,255,136,0.6) 30%, rgba(0,255,136,0.9) 50%, rgba(0,255,136,0.6) 70%, transparent 100%);
+  box-shadow: 0 0 12px 2px rgba(0,255,136,0.35);
+  animation: scan 9s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Glitch (dark mode only) ─────────────────────────── */
+@keyframes glitch {
+  0%   { text-shadow: none; transform: translate(0,0); }
+  20%  { text-shadow: 2px 0 #00FF88, -2px 0 #00D4FF; transform: translate(-2px,0); }
+  40%  { text-shadow: -2px 0 #00FF88, 2px 0 #00D4FF; transform: translate(2px,0); }
+  60%  { text-shadow: 2px 0 #00D4FF, -2px 0 #00FF88; transform: translate(0,-1px); }
+  80%  { text-shadow: none; transform: translate(0,0); }
+  100% { text-shadow: none; transform: translate(0,0); }
+}
+.dark .cipher-glitch:hover { animation: glitch 0.45s ease; }
+
+/* ── Grid pulse ──────────────────────────────────────── */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.04; }
+  50%       { opacity: 0.08; }
+}
+
+/* ── Marquee ticker ──────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+
+/* ── Terminal cursor blink ───────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.terminal-cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: #00FF88;
+  margin-left: 2px;
+  font-size: 0.85em;
+}
+
+/* ── Theme toggle icon swap ──────────────────────────── */
+.t-sun, .t-moon {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+.t-sun  { opacity: 1; transform: rotate(0deg) scale(1); }
+.t-moon { opacity: 0; transform: rotate(90deg) scale(0.7); }
+.dark .t-sun  { opacity: 0; transform: rotate(-90deg) scale(0.7); }
+.dark .t-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* ── Neon helpers ────────────────────────────────────── */
+.neon-glow { box-shadow: 0 0 16px rgba(0,255,136,0.35), 0 0 40px rgba(0,255,136,0.12); }
+.neon-text { text-shadow: 0 0 10px rgba(0,255,136,0.55); }
+.neon-rule {
+  border: none; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,255,136,0.5), transparent);
+}
+
+/* ── Service card ────────────────────────────────────── */
+.service-card { transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+.service-card:hover { transform: translateY(-4px); }
